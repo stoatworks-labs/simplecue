@@ -343,6 +343,10 @@ show. It now follows the cue the inspector is showing: the whole cue, sub-cues i
 marked in blue with an outline, well apart from the purple standby marker. A new test paints
 the real cue list and reads the rows back, and fails against the old code.
 
+**v0.5.4:** on a Mac, SimpleCue asks for the permissions it needs. Device inputs were silent in the
+earlier signed builds, because macOS refused them without asking; now it asks when you turn one on.
+It asks for the local network when you turn on Art-Net, sACN or an OSC target on another machine.
+
 Not yet built:
 
 - **Phase 3: streaming provider adapters.** OAuth PKCE and transport for the four services
