@@ -274,6 +274,23 @@ ControlSettings ControlSettings::fromVar (const juce::var& v)
     return s;
 }
 
+bool ControlSettings::reachesOtherMachines() const
+{
+    if (dmx.artNetEnabled || dmx.sacnEnabled)
+        return true;
+
+    for (const auto& target : oscTargets)
+    {
+        const auto host = target.host.trim();
+
+        if (target.enabled && host.isNotEmpty() && ! host.equalsIgnoreCase ("localhost")
+            && ! host.startsWith ("127."))
+            return true;
+    }
+
+    return false;
+}
+
 ControlSettings ControlSettings::createDefault()
 {
     ControlSettings s;

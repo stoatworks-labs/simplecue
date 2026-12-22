@@ -1,5 +1,6 @@
 #include "App/MainComponent.h"
 
+#include "App/Permissions.h"
 #include "App/ScreenshotMode.h"
 #include "Diag/Diag.h"
 
@@ -206,6 +207,9 @@ void MainComponent::resized()
 //==============================================================================
 void MainComponent::timerCallback()
 {
+    if (askForPermissions)
+        askForPermissionsInUse (audioEngine.getDeviceManager(), controlHub.getSettings());
+
     const auto& list = show.getCueList();
 
     if (const auto* standby = list.getStandbyCue())

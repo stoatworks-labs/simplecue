@@ -119,6 +119,11 @@ struct ControlSettings
     /** Sensible starting point: a couple of common OSC targets and no inputs open, so the
         app never listens on a network port until someone asks it to. */
     static ControlSettings createDefault();
+
+    /** Whether anything here needs macOS's Local Network permission: an OSC target on another
+        machine, or Art-Net and sACN, which arrive as broadcast and multicast. Listening for
+        OSC does not count, because receiving unicast needs no permission. */
+    bool reachesOtherMachines() const;
 };
 
 } // namespace cp

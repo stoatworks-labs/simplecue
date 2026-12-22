@@ -79,6 +79,12 @@ juce_add_gui_app(SimpleCue
     VERSION ${PROJECT_VERSION}
     NEEDS_CURL FALSE
     NEEDS_WEB_BROWSER FALSE
+    # Both are asked for only when the feature is on: device inputs in Audio setup, and
+    # talking to other machines in Control setup. The fleet's signer keys the audio-input
+    # entitlement off the microphone string.
+    MICROPHONE_PERMISSION_ENABLED TRUE
+    MICROPHONE_PERMISSION_TEXT "SimpleCue plays the device inputs you turn on in Audio setup."
+    PLIST_TO_MERGE "<plist><dict><key>NSLocalNetworkUsageDescription</key><string>SimpleCue sends OSC to the machines you list in Control setup, and listens for Art-Net and sACN.</string></dict></plist>"
 )
 
 juce_generate_juce_header(SimpleCue)
@@ -87,6 +93,7 @@ target_sources(SimpleCue
     PRIVATE
         Source/Main.cpp
         Source/App/MainComponent.cpp
+        Source/App/Permissions.cpp
         Source/App/ScreenshotMode.cpp
 
         Source/Diag/Diag.cpp
@@ -124,6 +131,16 @@ target_sources(SimpleCue
 )
 
 target_include_directories(SimpleCue PRIVATE Source)
+
+# macOS: asks for the permissions the switched-on features need. See Source/App/Permissions.h.
+if(APPLE)
+    target_sources(SimpleCue PRIVATE Source/Permissions/StoatworksPermissions.m)
+    set_source_files_properties(Source/Permissions/StoatworksPermissions.m
+        PROPERTIES COMPILE_OPTIONS -fobjc-arc)
+    target_link_libraries(SimpleCue PRIVATE
+        "-framework AVFoundation" "-framework ApplicationServices"
+        "-framework CoreServices" "-framework Foundation")
+endif()
 
 target_compile_definitions(SimpleCue
     PRIVATE

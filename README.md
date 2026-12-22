@@ -361,6 +361,10 @@ Windows still warns you the first time.
   these networks"*. Tick **Private** (and **Domain** on a managed network). SimpleCue needs it to
   receive OSC, MIDI Show Control, MMC and Art-Net/sACN control. If you deny it, incoming show
   control is silently dropped and cues will only fire from the local UI.
+- **macOS** asks for the **local network** when you turn on Art-Net, sACN or an OSC target on
+  another machine, and for the **microphone** (which covers every audio input) when you turn on a
+  device input in Audio setup, or as it starts if your output is an interface that has inputs too.
+  If you refuse, those stop working; cues still play.
 - **Linux:** no signing gate.
 
 Per-artifact steps, self-signing, checksum verification and how to reset the Defender Firewall

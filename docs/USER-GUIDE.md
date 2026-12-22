@@ -128,6 +128,9 @@ SimpleCue can be driven by other kit, and can drive it too:
 
 The full details are in [`control.md`](control.md).
 
+On macOS, SimpleCue asks for the **local network** when you turn on Art-Net, sACN or an OSC target on
+another machine. If you said no, turn it on in System Settings → Privacy & Security → Local Network.
+
 Two things to know as an operator:
 
 **Lighting-desk triggers are edge-detected.** A cue fires when the level *crosses* the threshold,

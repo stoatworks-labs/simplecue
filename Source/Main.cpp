@@ -89,6 +89,8 @@ public:
             return;
         }
 
+        mainWindow->getMainComponent().startAskingForPermissions();
+
         if (commandLine.isNotEmpty())
         {
             const juce::File showFile (commandLine.unquoted().trim());

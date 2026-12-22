@@ -1056,6 +1056,28 @@ void testShowDefaults()
     directory.deleteRecursively();
 }
 
+void testReachesOtherMachines()
+{
+    cptest::section ("local network use");
+
+    check (! ControlSettings::createDefault().reachesOtherMachines(), "the defaults stay on this machine");
+
+    ControlSettings settings;
+    settings.oscInputEnabled = true;
+    settings.oscTargets.push_back ({ "Companion", "localhost", 12321, true });
+    settings.oscTargets.push_back ({ "Desk", "10.0.0.5", 8000, false });
+    check (! settings.reachesOtherMachines(), "OSC input, a local target and a disabled one stay on this machine");
+
+    settings.oscTargets[1].enabled = true;
+    check (settings.reachesOtherMachines(), "an enabled target elsewhere needs the network");
+
+    ControlSettings artNet, sacn;
+    artNet.dmx.artNetEnabled = true;
+    sacn.dmx.sacnEnabled = true;
+    check (artNet.reachesOtherMachines() && sacn.reachesOtherMachines(), "Art-Net and sACN need the network");
+}
+
+//==============================================================================
 void testStreamingSettings()
 {
     cptest::section ("streaming settings");
@@ -1299,6 +1321,7 @@ void runControlTests()
     testControlCue();
     testTimecodeParsing();
     testShowDefaults();
+    testReachesOtherMachines();
     testStreamingSettings();
     testCueSteps();
     testStandbyWalksTheLifecycle();

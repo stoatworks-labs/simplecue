@@ -153,7 +153,9 @@ Three behaviours worth knowing:
   cannot fire a sound cue by accident.
 
 Art-Net listens on UDP 6454; sACN listens on UDP 5568 and joins the multicast group for the
-configured universe (`239.255.<hi>.<lo>`), while still accepting unicast senders.
+configured universe (`239.255.<hi>.<lo>`), while still accepting unicast senders. On macOS both
+need SimpleCue turned on in System Settings → Privacy & Security → Local Network; it asks when you
+turn either on.
 
 ---
 

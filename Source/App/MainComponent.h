@@ -52,6 +52,10 @@ public:
         settings save for the same reason a screenshot run does. */
     void loadDemoShow();
 
+    /** From now on, asks macOS for the permissions the switched-on features need. Not called
+        for the screenshots or the demo, whose control settings are made up. */
+    void startAskingForPermissions()    { askForPermissions = true; }
+
     //== MenuBarModel ==========================================================
     juce::StringArray getMenuBarNames() override;
     juce::PopupMenu getMenuForIndex (int index, const juce::String& name) override;
@@ -158,6 +162,7 @@ private:
     std::unique_ptr<SettingsWindow> settingsWindow;
     juce::File screenshotAudioDirectory;
     bool screenshotMode { false };
+    bool askForPermissions { false };
     juce::TooltipWindow tooltips { this, 700 };
 
     static constexpr int activeCuesWidth = 300;
